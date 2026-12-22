@@ -38,7 +38,7 @@ export function WorkCard({ work }: { work: Work }) {
 			{/* 一覧の先頭に来る理由が分かるように、ピン留めした作品には印を出す。
 				サムネイルの絵柄はまちまちでピンが沈むので、画像の上には載せず、
 				カードの角に画鋲で留めたように、白い丸（--surface）ごと外へはみ出させる。
-				色はロードマップの「いま作ってる」と同じ amber。輪を太くするとピンの形が
+				色は amber。輪を太くするとピンの形が
 				輪に溶けるので、輪は1pxに留めて、色はピン本体で出す */}
 			{work.pinned && (
 				<span className=" absolute -top-2 -left-2 grid place-items-center w-7 h-7 rounded-full border border-amber-300 bg-[var(--surface)] shadow-sm ">
