@@ -41,6 +41,12 @@ const OWNER = "makim0939";
 const REPO = "portfolio";
 const LABEL = "enhancement";
 
+/**
+ * ラベルは付いているが、ロードマップには出さない Issue の番号。
+ * 56: ピアノ・ギターの演奏を載せるページ（弾いてみたを制作物から外したため）
+ */
+const HIDDEN_ISSUE_NUMBERS: readonly number[] = [56];
+
 /** カードに出す本文（箇条書きの前）の長さ */
 const SUMMARY_LENGTH = 100;
 
@@ -122,7 +128,7 @@ export async function getRoadmapItems(): Promise<RoadmapItem[]> {
 		const issues: GitHubIssue[] = await res.json();
 
 		return issues
-			.filter((issue) => !issue.pull_request)
+			.filter((issue) => !issue.pull_request && !HIDDEN_ISSUE_NUMBERS.includes(issue.number))
 			.map((issue) => ({
 				number: issue.number,
 				title: issue.title,
