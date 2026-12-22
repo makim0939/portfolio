@@ -1,14 +1,12 @@
 import { Scene } from "@/components/3d/Scene";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { FadeInContainer } from "@/components/ui/FadeInContainer";
-import { RoadmapCard } from "@/components/ui/RoadmapCard";
 import { SocialLinkIcon } from "@/components/ui/SocialLinkIcon";
 import { StyledLink } from "@/components/ui/StyledLink";
 import { Text } from "@/components/ui/Text";
 import { WorkCard } from "@/components/ui/WorkCard";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/shadcnui/avatar";
 import { getBlogEntries } from "@/lib/blog";
-import { filterByStatus, getRoadmapItems } from "@/lib/roadmap";
 import { SCENE_GLBS } from "@/lib/sceneAssets";
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { socialLinks } from "@/lib/socialLinks";
@@ -16,9 +14,6 @@ import { getAllWorks } from "@/lib/works";
 import React, { Suspense } from "react";
 // react-dom はサーバ側の条件だと既定の書き出しを持たないので、名前を指定して取る
 import { preload } from "react-dom";
-
-/** トップに出すロードマップの件数 */
-const ROADMAP_PREVIEW_COUNT = 3;
 
 /**
  * サイトと作者を検索エンジンに読める形で置く。
@@ -42,12 +37,6 @@ const siteJsonLd = {
 export default async function HomePage() {
 	const blogEntries = await getBlogEntries();
 	const works = await getAllWorks();
-	const allRoadmapItems = await getRoadmapItems();
-	// トップでは「これから」だけ見せる。できたことは制作物やロードマップ側で見てもらう。
-	const roadmapItems = [
-		...filterByStatus(allRoadmapItems, "wip"),
-		...filterByStatus(allRoadmapItems, "todo"),
-	].slice(0, ROADMAP_PREVIEW_COUNT);
 
 	/*
 		部屋とアバターの glb を、HTML を読んだ時点で取りに行かせる。client のコードが
@@ -187,34 +176,6 @@ export default async function HomePage() {
 							</StyledLink>
 						</Text>
 					</section>
-
-					{roadmapItems.length > 0 && (
-						<section className=" my-16 ">
-							<Text variant="h2">ロードマップ</Text>
-							<Text variant="small" className=" mt-2 ">
-								このサイトにこれから盛り込みたいことです。
-							</Text>
-							<FadeInContainer
-								className="
-									grid gap-6 mt-8 mb-4 items-stretch
-									[grid-template-columns:repeat(auto-fill,minmax(200px,1fr))]
-									sm:[grid-template-columns:repeat(auto-fill,minmax(220px,1fr))]
-									md:[grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]
-									lg:[grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]
-									[&>div]:h-full
-								"
-							>
-								{roadmapItems.map((item) => (
-									<RoadmapCard key={item.number} item={item} />
-								))}
-							</FadeInContainer>
-							<Text variant="p" className=" text-sm text-maki-gray text-right ">
-								<StyledLink href="/roadmap">
-									<u>ロードマップを見る</u>→
-								</StyledLink>
-							</Text>
-						</section>
-					)}
 
 					<section className=" my-16 ">
 						<Text variant="h2" className="mt-8 mb-4">
