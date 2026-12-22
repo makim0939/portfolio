@@ -43,9 +43,12 @@ const LABEL = "enhancement";
 
 /**
  * ラベルは付いているが、ロードマップには出さない Issue の番号。
- * 56: ピアノ・ギターの演奏を載せるページ（弾いてみたを制作物から外したため）
+ * 弾いてみたと楽曲を制作物から外したので、それらのための機能も出さない。
+ * 56: ピアノ・ギターの演奏を載せるページ
+ * 81: 曲を音源のまま制作物にあげる
+ * 82: 曲を聴きながらページを移動できるミニプレイヤー
  */
-const HIDDEN_ISSUE_NUMBERS: readonly number[] = [56];
+const HIDDEN_ISSUE_NUMBERS: readonly number[] = [56, 81, 82];
 
 /** カードに出す本文（箇条書きの前）の長さ */
 const SUMMARY_LENGTH = 100;

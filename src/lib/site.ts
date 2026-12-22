@@ -7,7 +7,7 @@ export const SITE_URL = "https://www.makimura.me";
 export const SITE_NAME = "まきむらのポートフォリオ";
 
 export const SITE_DESCRIPTION =
-	"ソフトウェアとCGを作っているまきむらのポートフォリオです。Web・3DCG・音楽の制作物と、開発や暮らしのブログを置いています。";
+	"ソフトウェアとCGを作っているまきむらのポートフォリオです。Web・3DCG・イラストの制作物と、開発や暮らしのブログを置いています。";
 
 export const AUTHOR_NAME = "まきむら";
 
