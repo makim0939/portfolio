@@ -35,7 +35,7 @@ export default function AboutPage() {
 					<StyledLink href="/contact">
 						<u>コンタクト</u>
 					</StyledLink>
-					やDMから気軽に話かけてください。
+					から気軽に話かけてください。
 				</Text>
 			</FadeInContainer>
 		</main>

@@ -24,7 +24,7 @@ export default function ContactPage() {
 			<ContactForm />
 
 			<section className=" mt-16 ">
-				<Text variant="small">SNSのDMからでも届きます。</Text>
+				<Text variant="small">ほかの場所での活動はこちらです。</Text>
 				<ul className=" flex gap-3 mt-3 ">
 					{socialLinks.map((socialLink) => (
 						<li key={socialLink.name}>

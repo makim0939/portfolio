@@ -99,7 +99,7 @@ export async function POST(request: Request) {
 		// 原因を切り分けるための印で、秘密は含まない（docs/contact.md）
 		return NextResponse.json(
 			{
-				message: "送信できませんでした。お手数ですが、SNSのDMからご連絡ください。",
+				message: "送信できませんでした。お手数ですが、時間をおいてもう一度お試しください。",
 				reason,
 			},
 			{ status: 500 },
