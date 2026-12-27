@@ -122,7 +122,7 @@ export default async function HomePage() {
 									<StyledLink href="/contact">
 										<u>コンタクト</u>
 									</StyledLink>
-									やDMから気軽に話かけてください。
+									から気軽に話かけてください。
 								</Text>
 								<Text variant="p" className=" text-sm text-maki-gray text-right ">
 									<StyledLink href="/about">
@@ -181,9 +181,7 @@ export default async function HomePage() {
 						<Text variant="h2" className="mt-8 mb-4">
 							コンタクト
 						</Text>
-						<Text className=" my-2 ">
-							コンタクトフォーム、各種DM、メールから気軽にご連絡ください。
-						</Text>
+						<Text className=" my-2 ">コンタクトフォーム、メールから気軽にご連絡ください。</Text>
 						<Text variant="p" className=" text-sm text-maki-gray text-right ">
 							<StyledLink href="/contact">
 								<u>メッセージを送る</u>→
